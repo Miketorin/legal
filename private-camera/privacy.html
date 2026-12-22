@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>隐私政策 · 保密相机 | Private Camera Privacy Policy</title>
+<style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: light dark;
+  --bg: #fafbfe;
+  --ink: #101832;
+  --body: #36425c;
+  --muted: #56637e;
+  --line: #dfe4ef;
+  --accent: #373bb3;
+  --soft: #eef0ff;
+  --surface: #fff;
+  font: 100%/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#10121c; --surface:#191d2c; --ink:#f3f5ff; --body:#d1d7ea; --muted:#a9b4cd; --line:#30384f; --accent:#b5bcff; --soft:#222749 }
+}
+body,h1,h2,p,ol,ul { margin: 0 }
+body { background: var(--bg); color: var(--body); overflow-wrap:anywhere }
+html[lang="zh-Hans"][data-auto] #en, html[lang="en"][data-auto] #zh { display:none }
+a { color:var(--accent); text-underline-offset:.18em; text-decoration-thickness:.055em }
+a:hover { text-decoration-thickness:.1em }
+:focus-visible { outline:3px solid var(--accent); outline-offset:5px; border-radius:5px }
+article { max-width:50rem; padding:0 1.35rem; margin:auto }
+header,footer,.identity,.switch,.switch a,.cross { display:flex; align-items:center; gap:.625rem }
+header,footer { justify-content:space-between; flex-wrap:wrap; padding:1.1rem 0; border-bottom:1px solid var(--line) }
+.identity { color:var(--ink); font-weight:720; font-size:1.07rem; line-height:1.25; letter-spacing:-.025em }
+.identity svg { width:2.25rem; height:2.25rem; flex:none }
+.switch { background:var(--surface); gap:0; padding:3px; border:1px solid var(--line); border-radius:1.5rem; font-size:.875rem; white-space:nowrap }
+.switch a { padding:.25rem .78rem; color:var(--muted); text-decoration:none; border-radius:1.5rem; font-weight:550; min-height:2.15rem }
+.switch a[aria-current],.switch a:hover { color:var(--accent); background:var(--soft) }
+.hero { padding:clamp(2rem,7vw,3.5rem) 0 1.6rem }
+h1,h2,strong,summary { color:var(--ink) }
+h1 { font-size:clamp(2.05rem,5.8vw,2.9rem); line-height:1.15; letter-spacing:-.035em; font-weight:740; text-wrap:balance }
+.hero p { font-size:1.11rem; margin-top:1.1rem; text-wrap:pretty }
+.hero .date { color:var(--muted); font-size:.875rem; margin-top:.65rem }
+h2 { font-size:1.265rem; line-height:1.45; letter-spacing:-.02em }
+section { border-top:1px solid var(--line); padding:1.45rem 0 }
+section p,ul,ol { margin-top:.63rem }
+ul,ol { padding-left:1.33rem }
+li+li { margin-top:.55rem }
+li::marker { color:var(--accent); font-weight:650 }
+strong { font-weight:650 }
+code { font:.92em ui-monospace,"SFMono-Regular",Consolas,monospace; color:var(--ink) }
+.contact { border:1px solid var(--line); border-radius:1.1rem; background:var(--surface); padding:clamp(1rem,4vw,1.55rem); margin-bottom:1.6rem; box-shadow:0 5px 18px #132b7005 }
+.contact + section { border-top:0; padding-top:.35rem }
+.contact .mail { font-size:1.03rem; font-weight:620; margin-top:.25rem; display:inline-block }
+.contact p,.source { font-size:.94rem; color:var(--muted) }
+.source { margin:0; padding-bottom:1.7rem }
+.source p { margin:.5rem 0 }
+.faq h2 { margin-bottom:.5rem }
+details { border-bottom:1px solid var(--line) }
+details:last-child { border-bottom:0 }
+summary { cursor:pointer; display:flex; justify-content:space-between; gap:1.25rem; font-weight:620; align-items:center; line-height:1.5; padding:1rem 0; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; color:var(--accent); font-weight:400; font-size:1.3rem; line-height:1 }
+details[open] summary::after { content:"−" }
+details[open] summary { color:var(--accent); padding-bottom:.2rem }
+details p:last-child { margin-bottom:1.1rem }
+footer { border-top:1px solid var(--line); border-bottom:0; padding:1.3rem 0 max(2.4rem,env(safe-area-inset-bottom)); color:var(--muted); font-size:.91rem }
+.cross { font-weight:600; gap:.4rem }
+@media(max-width:390px){ article{padding:0 1rem} .identity{gap:.38rem;font-size:1rem}.identity svg{width:1.85rem;height:1.85rem}.switch a{padding:.3rem .55rem} }
+@media print { .switch{display:none} details{break-inside:avoid} body {background:#fff} }
+</style>
+<script>
+function chooseLanguage() {
+  const language = location.hash.slice(1);
+  const useEnglish = language === 'en' || (language !== 'zh' && !/^zh/i.test(navigator.language || 'zh'));
+  document.documentElement.lang = useEnglish ? 'en' : 'zh-Hans';
+  document.documentElement.dataset.auto = '';
+  if (document.body) {
+    const page = document.getElementById(useEnglish ? 'en' : 'zh');
+    document.title = page.querySelector('h1').textContent + ' · ' + page.querySelector('.identity').textContent.trim();
+  }
+}
+chooseLanguage();
+window.addEventListener('DOMContentLoaded', chooseLanguage);
+window.addEventListener('hashchange', () => { chooseLanguage(); window.scrollTo(0,0); });
+</script>
+</head>
+<body>
+<main>
+<article id="zh" lang="zh-Hans">
+<header>
+<div class="identity"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="0" width="40" height="40" rx="11" fill="#171630"/><rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)" fill="#dfe1ff"/><path d="M6 19a4 4 0 0 1 1-2L17 7a4.2 4.2 0 0 1 6 0l7 7-16 16-7-7a4 4 0 0 1-1-4Z" fill="#6864ff"/><circle cx="20" cy="20" r="6.4" fill="#15152a"/><circle cx="20" cy="20" r="3.6" fill="#9a98ff"/></svg>保密相机</div>
+<nav class="switch" aria-label="语言">
+<a lang="zh-Hans" hreflang="zh-Hans" href="#zh" aria-current="true">中文</a>
+<a lang="en" hreflang="en" href="#en">English</a>
+</nav>
+</header>
+<div class="hero">
+<h1>隐私政策</h1>
+<p class="date">更新日期 <time datetime="2026-12-22">2026 年 12 月 22 日</time></p>
+<p>保密相机在你的 iPhone 上处理照片，无需注册账号。App 不向开发者上传照片、密码或密钥。</p>
+</div>
+<section>
+<h2>照片和封面</h2>
+<p>你拍摄或选择的照片在本机加密。App 逐张校验加密结果，将加密文件存入保密相册，并读取可用的拍摄日期来整理照片。用作自定义封面的图片会在设备上另存一份。</p>
+<p>加密文件中的封面、可选的解密提示和加密时间无需密码即可看到。选择「原图模糊」时，封面可能仍能辨认出部分内容。若不想透露任何原图细节，请选用不相关的封面。</p>
+</section>
+<section>
+<h2>密码和密钥</h2>
+<p>本机钥匙串保存用于后续加密的图片密码或所选公钥，以及用于验证 APP 解锁密码和伪装密码的记录。这两个解锁密码分别用于进入主空间和独立相册，不能代替图片密码。</p>
+<p>高级加密使用接收方的公钥。生成密钥对时，你自行选择私钥文件的保存位置。解密时导入的私钥仅用于当次操作。开发者没有密码或私钥副本，无法找回丢失的凭据。更改加密方式不会改变旧照片的解密要求。</p>
+</section>
+<section>
+<h2>系统权限</h2>
+<ul>
+<li><strong>相机</strong>用于在你选择「保密拍摄」时拍照。</li>
+<li><strong>照片</strong>用于导入所选图片和封面、读取可用的拍摄日期，或按你的选择将加密副本存入系统相册。仅在你选择删除原图后，App 才会核对并请求删除完全匹配的原图。</li>
+<li><strong>面容 ID 或触控 ID</strong>可用于解锁主空间。iOS 负责验证，App 只接收验证结果，无法获取面部或指纹数据。</li>
+</ul>
+<p>你可在 iPhone 的「设置」中修改已授予的权限。撤回权限不会删除已经导入或导出的文件。</p>
+</section>
+<section>
+<h2>系统相册、备份和分享</h2>
+<p>「自动保存至系统相册」会另存加密副本。系统照片框架（PhotoKit）可能通过 iCloud 取回你选择的照片。开启 iCloud 照片时，系统相册的保存和删除操作也可能同步到其他设备。</p>
+<p>App 导出的备份包含当前保密相册中的加密照片和拍摄日期，不含图片密码、私钥或设置。设备备份以及通过「文件」保存的内容可能按你的系统或云服务设置同步。</p>
+<p>通过系统分享菜单解密时，扩展只处理你选中的文件和本次提供的解密凭据。主动分享或导出文件时，你选择的接收人、应用或服务会收到相应内容。请发送完整的加密文件，切勿分享私钥。</p>
+</section>
+<section>
+<h2>保存和删除</h2>
+<p>本地照片会保留在保密相册中，直至你删除或清空相册。可在「保密相册」中单张或批量删除。关闭伪装密码不会清空独立相册。</p>
+<p>主空间的「设置」→「还原所有设置」经两次确认后，会清除两个空间的照片、自定义封面、已存凭据和设置。请先备份需要保留的内容。系统相册、已导出的文件、备份和已分享的副本需在各自位置另行管理。</p>
+</section>
+<section>
+<h2>数据收集和邮件反馈</h2>
+<p>App 没有广告或第三方分析工具，不跟踪你在其他应用和网站上的活动，也不向开发者发送使用记录。</p>
+<p>如果你主动发送支持邮件，开发者会收到发件地址、邮件正文和你添加的附件，用于处理和回复问题。邮件及附件可能保留在支持邮箱中，直至删除。请勿发送照片、密码、私钥或备份文件。</p>
+</section>
+<section class="contact">
+<h2>隐私问题和删除请求</h2>
+<a class="mail" href="mailto:Miketoolsbot@gmail.com">Miketoolsbot@gmail.com</a>
+<p>如需删除你发送的支持邮件及附件，请用原邮箱联系开发者 Xiaolin Zhou，注明邮件日期或主题。设备内的文件由你自行管理，开发者无法远程访问或删除。</p>
+</section>
+<section class="source">
+<h2>风景图片来源</h2>
+<p>内置风景图片来自美国国家公园管理局（NPS）。在「设置」→「关于保密相机」→「摄影署名与来源」中可查看每张照片的署名和来源。NPS 与本应用无关联，也未为其背书。</p>
+<a href="https://www.nps.gov/aboutus/disclaimer.htm">NPS 版权和使用说明</a>
+</section>
+<footer>
+<span>Xiaolin Zhou</span>
+<a class="cross" href="support.html#zh">技术支持 <span aria-hidden="true">→</span></a>
+</footer>
+</article>
+<article id="en" lang="en">
+<header>
+<div class="identity"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="0" width="40" height="40" rx="11" fill="#171630"/><rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)" fill="#dfe1ff"/><path d="M6 19a4 4 0 0 1 1-2L17 7a4.2 4.2 0 0 1 6 0l7 7-16 16-7-7a4 4 0 0 1-1-4Z" fill="#6864ff"/><circle cx="20" cy="20" r="6.4" fill="#15152a"/><circle cx="20" cy="20" r="3.6" fill="#9a98ff"/></svg>Private Camera</div>
+<nav class="switch" aria-label="Language">
+<a lang="zh-Hans" hreflang="zh-Hans" href="#zh">中文</a>
+<a lang="en" hreflang="en" href="#en" aria-current="true">English</a>
+</nav>
+</header>
+<div class="hero">
+<h1>Privacy Policy</h1>
+<p class="date">Updated <time datetime="2026-12-22">December 22, 2026</time></p>
+<p>Private Camera processes photos on your iPhone without requiring an account. The app does not send your photos, passwords or keys to the developer.</p>
+</div>
+<section>
+<h2>Photos and covers</h2>
+<p>Private Camera encrypts the photos you take or select on your device. It verifies each encrypted file, saves it to Private Album and uses the capture date when available to organize your photos. It also saves a local copy of any image you choose as a custom cover.</p>
+<p>Anyone with the encrypted file can see its cover and any decryption instructions or timestamp you choose to display. A blurred cover may still reveal details of the original. Choose an unrelated cover if you want to keep those details private.</p>
+</section>
+<section>
+<h2>Passwords and keys</h2>
+<p>The device keychain stores the photo password or public key you use for new photos. It also holds records used to verify your app PIN and decoy PIN. These PINs open the main space and a separate album, respectively. Neither PIN decrypts photos.</p>
+<p>Advanced encryption uses the recipient’s public key. When you generate a key pair, you choose where to save the private key file. The app uses an imported private key only for the current decryption session. The developer has no copy of your passwords or private keys and cannot recover them. Existing photos still require the original password or matching private key.</p>
+</section>
+<section>
+<h2>Device permissions</h2>
+<ul>
+<li><strong>Camera.</strong> The app uses the camera when you choose “Take a photo.”</li>
+<li><strong>Photos.</strong> The app imports photos and covers you select, reads capture dates when available and can save encrypted copies to Photos. Only if you choose to delete originals does it check for exact matches and request their deletion.</li>
+<li><strong>Face ID or Touch ID.</strong> You can use either to unlock the main space on supported devices. iOS performs the check. The app receives the result and has no access to face or fingerprint data.</li>
+</ul>
+<p>You can change permissions in Settings on your iPhone. Revoking access leaves previously imported or exported files in place.</p>
+</section>
+<section>
+<h2>Photos, backups and sharing</h2>
+<p>Auto-save to Photos adds a separate encrypted copy to your photo library. Apple’s Photos framework (PhotoKit) may download selected photos from iCloud. If you use iCloud Photos, changes to your library, including deletions, may sync across devices.</p>
+<p>Backups you export from the app contain the encrypted photos in the current Private Album and their capture dates. They exclude photo passwords, private keys and settings. Your device backup and files you save in Files may sync according to your system and cloud service settings.</p>
+<p>When you decrypt through the share sheet, the extension only processes the file you select and the credentials you provide for that session. When you share or export a file, the recipient, app or service you select receives it. Send the complete encrypted file and keep your private key to yourself.</p>
+</section>
+<section>
+<h2>Retention and deletion</h2>
+<p>Photos stay in Private Album until you remove them individually, delete them in a batch or reset the app. Turning off the decoy PIN leaves the separate album intact.</p>
+<p>To clear both spaces, open Settings in the main space and choose “Reset all settings.” After two confirmations, the app deletes its photos, custom covers, saved credentials and preferences. Back up anything you need first. Manage copies in Photos, exported files, backups and shared copies separately.</p>
+</section>
+<section>
+<h2>Data collection and support email</h2>
+<p>The app contains no ads or third-party analytics. It does not track you across apps or websites or send usage logs to the developer.</p>
+<p>If you email support, the developer receives your email address, message and any attachments to investigate and respond to your request. This correspondence may remain in the support mailbox until deleted. Please leave out photos, passwords, private keys and backup files.</p>
+</section>
+<section class="contact">
+<h2>Privacy questions and deletion requests</h2>
+<a class="mail" href="mailto:Miketoolsbot@gmail.com">Miketoolsbot@gmail.com</a>
+<p>To request deletion of a support email and its attachments, contact the developer, Xiaolin Zhou, from the original address. Include the date or subject of the email. The developer cannot access or delete files on your device remotely.</p>
+</section>
+<section class="source">
+<h2>Landscape credits</h2>
+<p>The built-in landscapes come from the U.S. National Park Service (NPS). For individual credits and sources, open Settings → About Private Camera → Photo credits. The NPS is not affiliated with and does not endorse this app.</p>
+<a href="https://www.nps.gov/aboutus/disclaimer.htm">NPS copyright and use information</a>
+</section>
+<footer>
+<span>Xiaolin Zhou</span>
+<a class="cross" href="support.html#en">Support <span aria-hidden="true">→</span></a>
+</footer>
+</article>
+</main>
+</body>
+</html>
