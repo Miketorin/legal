@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>技术支持 · 保密相机 | Private Camera Support</title>
+<style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: light dark;
+  --bg: #fafbfe;
+  --ink: #101832;
+  --body: #36425c;
+  --muted: #56637e;
+  --line: #dfe4ef;
+  --accent: #373bb3;
+  --soft: #eef0ff;
+  --surface: #fff;
+  font: 100%/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#10121c; --surface:#191d2c; --ink:#f3f5ff; --body:#d1d7ea; --muted:#a9b4cd; --line:#30384f; --accent:#b5bcff; --soft:#222749 }
+}
+body,h1,h2,p,ol,ul { margin: 0 }
+body { background: var(--bg); color: var(--body); overflow-wrap:anywhere }
+html[lang="zh-Hans"][data-auto] #en, html[lang="en"][data-auto] #zh { display:none }
+a { color:var(--accent); text-underline-offset:.18em; text-decoration-thickness:.055em }
+a:hover { text-decoration-thickness:.1em }
+:focus-visible { outline:3px solid var(--accent); outline-offset:5px; border-radius:5px }
+article { max-width:50rem; padding:0 1.35rem; margin:auto }
+header,footer,.identity,.switch,.switch a,.cross { display:flex; align-items:center; gap:.625rem }
+header,footer { justify-content:space-between; flex-wrap:wrap; padding:1.1rem 0; border-bottom:1px solid var(--line) }
+.identity { color:var(--ink); font-weight:720; font-size:1.07rem; line-height:1.25; letter-spacing:-.025em }
+.identity svg { width:2.25rem; height:2.25rem; flex:none }
+.switch { background:var(--surface); gap:0; padding:3px; border:1px solid var(--line); border-radius:1.5rem; font-size:.875rem; white-space:nowrap }
+.switch a { padding:.25rem .78rem; color:var(--muted); text-decoration:none; border-radius:1.5rem; font-weight:550; min-height:2.15rem }
+.switch a[aria-current],.switch a:hover { color:var(--accent); background:var(--soft) }
+.hero { padding:clamp(2rem,7vw,3.5rem) 0 1.6rem }
+h1,h2,strong,summary { color:var(--ink) }
+h1 { font-size:clamp(2.05rem,5.8vw,2.9rem); line-height:1.15; letter-spacing:-.035em; font-weight:740; text-wrap:balance }
+.hero p { font-size:1.11rem; margin-top:1.1rem; text-wrap:pretty }
+.hero .date { color:var(--muted); font-size:.875rem; margin-top:.65rem }
+h2 { font-size:1.265rem; line-height:1.45; letter-spacing:-.02em }
+section { border-top:1px solid var(--line); padding:1.45rem 0 }
+section p,ul,ol { margin-top:.63rem }
+ul,ol { padding-left:1.33rem }
+li+li { margin-top:.55rem }
+li::marker { color:var(--accent); font-weight:650 }
+strong { font-weight:650 }
+code { font:.92em ui-monospace,"SFMono-Regular",Consolas,monospace; color:var(--ink) }
+.contact { border:1px solid var(--line); border-radius:1.1rem; background:var(--surface); padding:clamp(1rem,4vw,1.55rem); margin-bottom:1.6rem; box-shadow:0 5px 18px #132b7005 }
+.contact + section { border-top:0; padding-top:.35rem }
+.contact .mail { font-size:1.03rem; font-weight:620; margin-top:.25rem; display:inline-block }
+.contact p,.source { font-size:.94rem; color:var(--muted) }
+.source { margin:0; padding-bottom:1.7rem }
+.source p { margin:.5rem 0 }
+.faq h2 { margin-bottom:.5rem }
+details { border-bottom:1px solid var(--line) }
+details:last-child { border-bottom:0 }
+summary { cursor:pointer; display:flex; justify-content:space-between; gap:1.25rem; font-weight:620; align-items:center; line-height:1.5; padding:1rem 0; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; color:var(--accent); font-weight:400; font-size:1.3rem; line-height:1 }
+details[open] summary::after { content:"−" }
+details[open] summary { color:var(--accent); padding-bottom:.2rem }
+details p:last-child { margin-bottom:1.1rem }
+footer { border-top:1px solid var(--line); border-bottom:0; padding:1.3rem 0 max(2.4rem,env(safe-area-inset-bottom)); color:var(--muted); font-size:.91rem }
+.cross { font-weight:600; gap:.4rem }
+@media(max-width:390px){ article{padding:0 1rem} .identity{gap:.38rem;font-size:1rem}.identity svg{width:1.85rem;height:1.85rem}.switch a{padding:.3rem .55rem} }
+@media print { .switch{display:none} details{break-inside:avoid} body {background:#fff} }
+</style>
+<script>
+function chooseLanguage() {
+  const language = location.hash.slice(1);
+  const useEnglish = language === 'en' || (language !== 'zh' && !/^zh/i.test(navigator.language || 'zh'));
+  document.documentElement.lang = useEnglish ? 'en' : 'zh-Hans';
+  document.documentElement.dataset.auto = '';
+  if (document.body) {
+    const page = document.getElementById(useEnglish ? 'en' : 'zh');
+    document.title = page.querySelector('h1').textContent + ' · ' + page.querySelector('.identity').textContent.trim();
+  }
+}
+chooseLanguage();
+window.addEventListener('DOMContentLoaded', chooseLanguage);
+window.addEventListener('hashchange', () => { chooseLanguage(); window.scrollTo(0,0); });
+</script>
+</head>
+<body>
+<main>
+<article id="zh" lang="zh-Hans">
+<header>
+<div class="identity"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="0" width="40" height="40" rx="11" fill="#171630"/><rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)" fill="#dfe1ff"/><path d="M6 19a4 4 0 0 1 1-2L17 7a4.2 4.2 0 0 1 6 0l7 7-16 16-7-7a4 4 0 0 1-1-4Z" fill="#6864ff"/><circle cx="20" cy="20" r="6.4" fill="#15152a"/><circle cx="20" cy="20" r="3.6" fill="#9a98ff"/></svg>保密相机</div>
+<nav class="switch" aria-label="语言">
+<a lang="zh-Hans" hreflang="zh-Hans" href="#zh" aria-current="true">中文</a>
+<a lang="en" hreflang="en" href="#en">English</a>
+</nav>
+</header>
+<div class="hero">
+<h1>技术支持</h1>
+<p class="date">更新日期 <time datetime="2026-12-22">2026 年 12 月 22 日</time></p>
+<p>在 iPhone 上拍摄并加密照片，或为已有照片选择封面，一次加密多张。</p>
+</div>
+<section class="contact">
+<h2>联系开发者</h2>
+<a class="mail" href="mailto:Miketoolsbot@gmail.com">Miketoolsbot@gmail.com</a>
+<p>如需帮助或有功能建议，欢迎给 Xiaolin Zhou 发邮件。排查问题时请附上设备型号、iOS 和 App 版本、操作步骤及错误提示。请勿发送照片、密码、私钥或备份。</p>
+</section>
+<section>
+<h2>第一次使用</h2>
+<ol>
+<li>在「加密」页点「加密密码」，输入两次至少 6 个字符的图片密码，点「保存」。请妥善记录密码。</li>
+<li>选择加密后的封面，点「保密拍摄」或「现有照片加密」。可一次选择多张，App 会逐张保存并校验。</li>
+<li>进入「保密相册」，选择照片并输入原图片密码。也可在「解密」页从系统相册或「文件」导入。</li>
+</ol>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<details open>
+<summary>怎样发送照片，才能让对方解密？</summary>
+<p>在「保密相册」中长按照片，选择「分享加密文件」→「发送防压缩文件」，将完整的 <code>.scphoto</code> 文件发送给对方。接收方在「解密」→「从文件导入」中打开，再使用原图片密码或对应私钥。</p>
+<p>也可将原始 PNG 作为文件发送。截图、编辑、图片压缩都可能丢失加密数据，微信勾选「原图」也不能保证文件完整。请保留原文件，直到对方确认可以解密。不要发送私钥。</p>
+</details>
+<details>
+<summary>为什么只能看到风景、雪花点或纯色？</summary>
+<p>普通看图工具显示的是封面。请用保密相机打开完整的加密文件。若提示数据不完整，请让对方以文件形式重新发送。使用「原图模糊」时，封面仍可能透露大致轮廓。</p>
+</details>
+<details>
+<summary>如何一次解密多张照片？</summary>
+<p>在「解密」页选「批量解密」，再选择照片。输入一次图片密码或导入一次私钥，就能打开使用相同密码或对应公钥加密的照片。使用其他凭据的照片请分开操作。</p>
+</details>
+<details>
+<summary>如何为别人加密照片？</summary>
+<p>接收方在「加密密码」→「高级加密方式」中开启高级加密，生成密钥对并妥善保存私钥，只把 <code>.scpub</code> 公钥交给你。你导入公钥后，通过可信渠道核对完整指纹，点「使用此公钥」，再拍摄或导入照片。对方用对应的 <code>.scpriv</code> 私钥解密。</p>
+</details>
+<details>
+<summary>APP 解锁密码和图片密码有什么区别？</summary>
+<p>在「设置」里启用 APP 解锁后，6 位数字密码、面容 ID 或触控 ID 用于进入主空间。伪装密码打开独立相册。查看原图仍需图片密码或对应的私钥。</p>
+</details>
+<details>
+<summary>忘了图片密码或丢了私钥怎么办？</summary>
+<p>开发者无法找回密码或私钥。更换密码或生成新密钥对只影响之后加密的照片。请检查自己保留的凭据或未加密的原图，确认备份能用后再删除旧文件。</p>
+</details>
+<details>
+<summary>为什么系统相册里的原图还在？</summary>
+<p>加密副本会保存在「保密相册」。开启「自动保存至系统相册」还会另存一份加密图。导入的原图默认保留，只有你选择删除且 App 核对完全匹配时，才会请求系统删除。实况照片等多文件资源不符合删除条件。开启 iCloud 照片时，删除可能同步到其他设备。</p>
+</details>
+<details>
+<summary>如何换机或恢复备份？</summary>
+<p>在旧设备打开「设置」→「备份与恢复」→「导出备份」，将 <code>.pcbackup</code> 文件转到新设备，选择「恢复备份」。备份只包含当前保密相册的加密照片和拍摄日期，<strong>不包含图片密码、私钥或设置</strong>。请单独保存解密凭据，在新设备确认可以解密后再清理旧设备。</p>
+</details>
+</section>
+<section class="source">
+<h2>风景图片来源</h2>
+<p>内置风景图片来自美国国家公园管理局（NPS）。在「设置」→「关于保密相机」→「摄影署名与来源」中可查看每张照片的署名和来源。NPS 与本应用无关联，也未为其背书。</p>
+<a href="https://www.nps.gov/aboutus/disclaimer.htm">NPS 版权和使用说明</a>
+</section>
+<footer>
+<span>Xiaolin Zhou</span>
+<a class="cross" href="privacy.html#zh">隐私政策 <span aria-hidden="true">→</span></a>
+</footer>
+</article>
+<article id="en" lang="en">
+<header>
+<div class="identity"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="0" width="40" height="40" rx="11" fill="#171630"/><rect x="9" y="9" width="22" height="22" rx="5" transform="rotate(45 20 20)" fill="#dfe1ff"/><path d="M6 19a4 4 0 0 1 1-2L17 7a4.2 4.2 0 0 1 6 0l7 7-16 16-7-7a4 4 0 0 1-1-4Z" fill="#6864ff"/><circle cx="20" cy="20" r="6.4" fill="#15152a"/><circle cx="20" cy="20" r="3.6" fill="#9a98ff"/></svg>Private Camera</div>
+<nav class="switch" aria-label="Language">
+<a lang="zh-Hans" hreflang="zh-Hans" href="#zh">中文</a>
+<a lang="en" hreflang="en" href="#en" aria-current="true">English</a>
+</nav>
+</header>
+<div class="hero">
+<h1>Support</h1>
+<p class="date">Updated <time datetime="2026-12-22">December 22, 2026</time></p>
+<p>Take and encrypt photos on your iPhone, or choose a cover and encrypt several existing photos at once.</p>
+</div>
+<section class="contact">
+<h2>Contact the developer</h2>
+<a class="mail" href="mailto:Miketoolsbot@gmail.com">Miketoolsbot@gmail.com</a>
+<p>Email Xiaolin Zhou for help or to suggest a feature. For troubleshooting, include your iPhone model, iOS and app versions, steps to reproduce the issue and any error message. Please leave out photos, passwords, private keys and backups.</p>
+</section>
+<section>
+<h2>Get started</h2>
+<ol>
+<li>Open Encrypt and tap Password. Enter a photo password of at least six characters twice, then tap Save. Keep a secure record of it.</li>
+<li>Choose a cover, then tap “Take a photo” or “Encrypt existing photos.” You can select several photos at once. The app saves and verifies each one.</li>
+<li>Select a photo in Private Album and enter its original password. You can also open Decrypt to import an encrypted photo from Photos or Files.</li>
+</ol>
+</section>
+<section class="faq">
+<h2>Common questions</h2>
+<details open>
+<summary>How do I send a photo someone else can decrypt?</summary>
+<p>In Private Album, touch and hold a photo. Choose “Share encrypted file” and then “Share .scphoto file.” Send the complete <code>.scphoto</code> file. The recipient can open Decrypt, tap “Import from Files” and use the original photo password or matching private key.</p>
+<p>You can also send the original PNG as a file. Screenshots, edits and compression can discard encrypted data, even if you select Original in WeChat. Keep the original file until the recipient confirms they can decrypt it. Never share your private key.</p>
+</details>
+<details>
+<summary>Why do I see a landscape, static or a solid color?</summary>
+<p>Regular image viewers show the cover. Open the complete encrypted file in Private Camera. If the app reports missing data, ask the sender to resend it as a file. A blurred cover may still reveal the outlines of the original image.</p>
+</details>
+<details>
+<summary>How can I decrypt several photos at once?</summary>
+<p>Open Decrypt, choose Multiple photos and select your files. Enter a photo password once or import a private key to open the photos that match. Repeat for any photos that use a different password or key.</p>
+</details>
+<details>
+<summary>How do I encrypt photos for someone else?</summary>
+<p>Ask the recipient to open Password, turn on advanced encryption under Advanced, generate a key pair and keep the private key safe. They should send you only their <code>.scpub</code> public key. Import it, verify the full fingerprint with them through a trusted channel and tap “Use this public key.” Then take or import photos. The recipient uses the matching <code>.scpriv</code> private key to decrypt them.</p>
+</details>
+<details>
+<summary>How is the app PIN different from the photo password?</summary>
+<p>Turn on App lock in Settings to access your main space with a six-digit PIN, Face ID or Touch ID. The decoy PIN opens a separate album. To see an original photo, you still need its photo password or matching private key.</p>
+</details>
+<details>
+<summary>What if I forget my photo password or lose my private key?</summary>
+<p>The developer cannot recover passwords or private keys. A new password or key pair only applies to future photos. Check your saved credentials and look for any original photos you kept. Verify that your backups work before deleting old files.</p>
+</details>
+<details>
+<summary>Why is the original still in Photos?</summary>
+<p>Private Album stores each encrypted copy. Auto-save to Photos also adds an encrypted copy to your photo library. Originals remain in Photos unless you request deletion and the app confirms an exact match. Items with multiple resources, such as Live Photos, are excluded. If you use iCloud Photos, deletions can sync across devices.</p>
+</details>
+<details>
+<summary>How do I move my photos to a new iPhone?</summary>
+<p>On your old device, open Settings, choose “Backup and restore” and tap “Export backup.” Transfer the <code>.pcbackup</code> file to the new device and choose “Restore backup.” The file contains encrypted photos and capture dates from the current Private Album. <strong>It excludes photo passwords, private keys and settings.</strong> Keep your credentials separately. Make sure you can decrypt your photos on the new device before erasing anything on the old one.</p>
+</details>
+</section>
+<section class="source">
+<h2>Landscape credits</h2>
+<p>The built-in landscapes come from the U.S. National Park Service (NPS). For individual credits and sources, open Settings → About Private Camera → Photo credits. The NPS is not affiliated with and does not endorse this app.</p>
+<a href="https://www.nps.gov/aboutus/disclaimer.htm">NPS copyright and use information</a>
+</section>
+<footer>
+<span>Xiaolin Zhou</span>
+<a class="cross" href="privacy.html#en">Privacy Policy <span aria-hidden="true">→</span></a>
+</footer>
+</article>
+</main>
+</body>
+</html>
