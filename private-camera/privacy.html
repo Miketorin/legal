@@ -55,8 +55,9 @@ strong { font-weight:650 }
 code { font:.92em ui-monospace,"SFMono-Regular",Consolas,monospace; color:var(--ink) }
 .contact { border:1px solid var(--line); border-radius:1.1rem; background:var(--surface); padding:clamp(1rem,4vw,1.55rem); margin-bottom:1.6rem; box-shadow:0 5px 18px #132b7005 }
 .contact + section { border-top:0; padding-top:.35rem }
-.contact .mail { font-size:1.03rem; font-weight:620; margin-top:.25rem; display:inline-block }
-.contact p,.source { font-size:.94rem; color:var(--muted) }
+.contact .mail { font-weight:620; overflow-wrap:anywhere }
+.contact p { margin:0; color:var(--ink) }
+.source { font-size:.94rem; color:var(--muted) }
 .source { margin:0; padding-bottom:1.7rem }
 .source p { margin:.5rem 0 }
 .faq h2 { margin-bottom:.5rem }
@@ -101,7 +102,7 @@ window.addEventListener('hashchange', () => { chooseLanguage(); window.scrollTo(
 </header>
 <div class="hero">
 <h1>隐私政策</h1>
-<p class="date">更新日期 <time datetime="2026-12-22">2026 年 12 月 22 日</time></p>
+<p class="date">更新日期 <time datetime="2026-12-24">2026 年 12 月 24 日</time></p>
 <p>保密相机在你的 iPhone 上处理照片，无需注册账号。App 不向开发者上传照片、密码或密钥。</p>
 </div>
 <section>
@@ -137,20 +138,18 @@ window.addEventListener('hashchange', () => { chooseLanguage(); window.scrollTo(
 <section>
 <h2>数据收集和邮件反馈</h2>
 <p>App 没有广告或第三方分析工具，不跟踪你在其他应用和网站上的活动，也不向开发者发送使用记录。</p>
-<p>如果你主动发送支持邮件，开发者会收到发件地址、邮件正文和你添加的附件，用于处理和回复问题。邮件及附件可能保留在支持邮箱中，直至删除。请勿发送照片、密码、私钥或备份文件。</p>
+<p>你主动发来的邮件仅用于处理和回复你的问题。</p>
 </section>
-<section class="contact">
-<h2>隐私问题和删除请求</h2>
-<a class="mail" href="mailto:Miketoolsbot@gmail.com">Miketoolsbot@gmail.com</a>
-<p>如需删除你发送的支持邮件及附件，请用原邮箱联系开发者 Xiaolin Zhou，注明邮件日期或主题。设备内的文件由你自行管理，开发者无法远程访问或删除。</p>
-</section>
+<div class="contact">
+<p>如有任何问题，请联系 <a class="mail" href="mailto:Miketoolsbot@gmail.com">Miketoolsbot@gmail.com</a>。</p>
+</div>
 <section class="source">
 <h2>风景图片来源</h2>
 <p>内置风景图片来自美国国家公园管理局（NPS）。在「设置」→「关于保密相机」→「摄影署名与来源」中可查看每张照片的署名和来源。NPS 与本应用无关联，也未为其背书。</p>
 <a href="https://www.nps.gov/aboutus/disclaimer.htm">NPS 版权和使用说明</a>
 </section>
 <footer>
-<span>Xiaolin Zhou</span>
+<span>保密相机</span>
 <a class="cross" href="support.html#zh">技术支持 <span aria-hidden="true">→</span></a>
 </footer>
 </article>
@@ -164,7 +163,7 @@ window.addEventListener('hashchange', () => { chooseLanguage(); window.scrollTo(
 </header>
 <div class="hero">
 <h1>Privacy Policy</h1>
-<p class="date">Updated <time datetime="2026-12-22">December 22, 2026</time></p>
+<p class="date">Updated <time datetime="2026-12-24">December 24, 2026</time></p>
 <p>Private Camera processes photos on your iPhone without requiring an account. The app does not send your photos, passwords or keys to the developer.</p>
 </div>
 <section>
@@ -200,20 +199,18 @@ window.addEventListener('hashchange', () => { chooseLanguage(); window.scrollTo(
 <section>
 <h2>Data collection and support email</h2>
 <p>The app contains no ads or third-party analytics. It does not track you across apps or websites or send usage logs to the developer.</p>
-<p>If you email support, the developer receives your email address, message and any attachments to investigate and respond to your request. This correspondence may remain in the support mailbox until deleted. Please leave out photos, passwords, private keys and backup files.</p>
+<p>We use the information you email us only to address your question and reply to you.</p>
 </section>
-<section class="contact">
-<h2>Privacy questions and deletion requests</h2>
-<a class="mail" href="mailto:Miketoolsbot@gmail.com">Miketoolsbot@gmail.com</a>
-<p>To request deletion of a support email and its attachments, contact the developer, Xiaolin Zhou, from the original address. Include the date or subject of the email. The developer cannot access or delete files on your device remotely.</p>
-</section>
+<div class="contact">
+<p>If you have any questions, email <a class="mail" href="mailto:Miketoolsbot@gmail.com">Miketoolsbot@gmail.com</a>.</p>
+</div>
 <section class="source">
 <h2>Landscape credits</h2>
 <p>The built-in landscapes come from the U.S. National Park Service (NPS). For individual credits and sources, open Settings → About Private Camera → Photo credits. The NPS is not affiliated with and does not endorse this app.</p>
 <a href="https://www.nps.gov/aboutus/disclaimer.htm">NPS copyright and use information</a>
 </section>
 <footer>
-<span>Xiaolin Zhou</span>
+<span>Private Camera</span>
 <a class="cross" href="support.html#en">Support <span aria-hidden="true">→</span></a>
 </footer>
 </article>
